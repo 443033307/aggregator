@@ -1,3 +1,5 @@
+# 用本文件覆盖 fork 仓库中的 .github/workflows/process.yaml
+# 相比上游仅增加 GH_TOKEN，用于解锁 GitHub 订阅搜索通道
 name: Process
 on:
   schedule:
@@ -9,11 +11,14 @@ env:
   # time zone
   TZ: Asia/Shanghai
 
-  # network proxy aggregate config
+  # network proxy aggregate config (Gist raw URL of config.json)
   SUBSCRIBE_CONF: ${{ secrets.SUBSCRIBE_CONF }}
 
-  # token
+  # github personal access token with gist scope
   PUSH_TOKEN: ${{ secrets.PUSH_TOKEN }}
+
+  # unlock GitHub subscription search channel
+  GH_TOKEN: ${{ secrets.GH_TOKEN }}
 
   # not check connective
   SKIP_ALIVE_CHECK: ${{ vars.SKIP_ALIVE_CHECK }}
@@ -21,10 +26,10 @@ env:
   # skip remark
   SKIP_REMARK: ${{ vars.SKIP_REMARK }}
 
-  # workflow mode
+  # workflow mode: 0=crawl+aggregate, 1=crawl only, 2=aggregate only
   WORKFLOW_MODE: ${{ vars.WORKFLOW_MODE }}
 
-  # include spwcial protocols, such vless hysteria2 and hysteria
+  # include special protocols, such as vless hysteria2 and hysteria
   ENABLE_SPECIAL_PROTOCOLS: ${{ vars.ENABLE_SPECIAL_PROTOCOLS }}
 
 jobs:
